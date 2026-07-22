@@ -81,3 +81,56 @@ print(yumurtaIcerenler.count())
 
 enPahaliYumurta = yumurtaIcerenler.loc[yumurtaIcerenler["Fiyat"].idxmax(), ["Urun", "Fiyat"]]
 print(enPahaliYumurta)
+
+enEskiYumurta = yumurtaIcerenler.iloc[-1]
+print(enEskiYumurta)
+enYeniYumurta = yumurtaIcerenler.iloc[0]
+print(enYeniYumurta)
+
+toplamArtis = (enYeniYumurta["Fiyat"] - enEskiYumurta["Fiyat"]) /  enEskiYumurta["Fiyat"] * 100
+print(round(toplamArtis))
+
+#loc örneği
+
+yumurtaIcerenSatirlar = tuik[tuik["Urun"].str.contains("yumurta", case=False, na=False)]
+minFiyatYumurtaID = yumurtaIcerenSatirlar["Fiyat"].idxmin()
+maxFiyatYumurtaID = yumurtaIcerenSatirlar["Fiyat"].idxmax()
+
+print(yumurtaIcerenSatirlar)
+
+print("\n id: ", minFiyatYumurtaID)
+minFiyatliYumurta = yumurtaIcerenSatirlar.loc[minFiyatYumurtaID, ["Urun","Fiyat", "Tarih"]]
+print(minFiyatliYumurta)
+
+yumurtaIcerenSatirlar.loc[minFiyatYumurtaID, "Urun"] = "En ucuz yumurta"
+print(yumurtaIcerenSatirlar.loc[minFiyatYumurtaID])
+
+bugdayFiyatlarListesi = tuik.loc[tuik["Urun"].str.contains("Buğday", case=False, na=False), "Fiyat"]
+tuik.loc[tuik["Urun"].str.contains("Buğday", case=False, na=False), "Fiyat"] += 1
+
+bugdayFiyatlarListesiGuncel = tuik.loc[tuik["Urun"].str.contains("Buğday", case=False, na=False), "Fiyat"]
+
+print(bugdayFiyatlarListesi)
+print("AYIRICI ---------------------- AYIRICI")
+print(bugdayFiyatlarListesiGuncel)
+
+pahaliUrunler = tuik[tuik["Fiyat"] > 1000].sort_values(by="Fiyat", ascending=False)
+print(pahaliUrunler)
+
+pahaliUrunler.sort_values(by=["Urun", "Fiyat"], ascending=[True, False], inplace=True)
+print(pahaliUrunler)
+
+tuik = tuik.reset_index(drop=True)
+print(tuik)
+
+# ürün: hamsi , lüfer
+# fiyat: 50-500
+x = tuik[tuik["Urun"].str.contains("hamsi", case=False) | tuik["Urun"].str.contains("lüfer", case=False) & tuik["Fiyat"].between(50, 500)].sort_values(by=["Urun", "Fiyat"], ascending=[True, False])
+
+x.loc[x["Urun"].str.contains("hamsi", case=False), "Urun"] = "Hamsi"
+print(x)
+
+x["Urun"].str.startswith("a")
+x["Urun"].str.endswith("a")
+
+tuik.query("Fiyat > 50 and Fiyat < 500")
